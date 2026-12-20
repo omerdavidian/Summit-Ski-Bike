@@ -125,7 +125,26 @@ document.querySelectorAll('.jkit-gallery').forEach(gallery=>{
     items.forEach(item=>{const column=heights.indexOf(Math.min(...heights));item.style.width=`${width}px`;item.style.transform=`translate(${column*width}px,${heights[column]}px)`;heights[column]+=item.getBoundingClientRect().height;});
     grid.style.height=`${Math.max(...heights)}px`;
   };
-  if(!grid.classList.contains('summit-collage')){
+  if(grid.classList.contains('summit-collage')){
+    const mobile=matchMedia('(max-width: 767px)');
+    const arrangeRows=()=>{
+      const perRow=mobile.matches?2:5;
+      const rows=[];
+      items.forEach((item,index)=>{
+        if(index%perRow===0){
+          const row=document.createElement('div');
+          row.className='photo-row';
+          rows.push(row);
+        }
+        const image=item.querySelector('img');
+        item.style.setProperty('--ratio',image.getAttribute('width')/image.getAttribute('height'));
+        rows.at(-1).append(item);
+      });
+      grid.replaceChildren(...rows);
+    };
+    arrangeRows();
+    mobile.addEventListener('change',arrangeRows);
+  }else{
     grid.querySelectorAll('img').forEach(image=>{image.addEventListener('load',layout);image.addEventListener('error',layout);});
     new ResizeObserver(layout).observe(grid);layout();
   }
