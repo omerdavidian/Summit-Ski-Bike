@@ -32,12 +32,12 @@ def rewrite_json(value):
 def form(season):
     return f'''<form class="summit-form" action="/api/contact" method="post" data-contact>
     <h3>Any Questions About {'Bike Touring' if season=='summer' else 'Ski-Biking'}?</h3>
-    <p class="archive-form-note">Summit is no longer operating rentals. You can still get in touch below.</p>
+    <p class="archive-form-note">Get in touch below with your rental questions.</p>
     <div class="form-grid"><label>First Name <span>*</span><input name="firstName" autocomplete="given-name" placeholder="First name here" required maxlength="80"></label>
     <label>Last Name <span>*</span><input name="lastName" autocomplete="family-name" placeholder="Last name here" required maxlength="80"></label>
     <label>Email Address <span>*</span><input name="email" type="email" autocomplete="email" placeholder="Add email" required maxlength="254"></label>
     <label>Phone Number <span>*</span><input name="phone" type="tel" autocomplete="tel" placeholder="Phone number" required maxlength="40"></label></div>
-    <fieldset class="intent"><legend class="sr-only">Reason for contacting</legend><label><input name="interests" type="checkbox" value="Past rentals"> About past rentals</label><label><input name="interests" type="checkbox" value="General question"> I just have a question</label></fieldset>
+    <fieldset class="intent"><legend class="sr-only">Reason for contacting</legend><label><input name="interests" type="checkbox" value="Past rentals"> Rental questions</label><label><input name="interests" type="checkbox" value="General question"> I just have a question</label></fieldset>
     <label>Comments / Questions <span>*</span><textarea name="message" placeholder="Type text here" rows="7" required minlength="3" maxlength="5000"></textarea></label>
     <label class="honey" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
     <input type="hidden" name="season" value="{season}"><div class="captcha-slot"></div>
@@ -124,13 +124,11 @@ for slug in ['home','touring-bike','disclaimer','privacy-policy','terms-and-cond
     body=soup.body
     main=body.select_one('#page') or body
     main['id']='main-content'
-    notice=BeautifulSoup('<aside class="archive-notice">Summit Ski &amp; Bike is no longer operating rentals. This website is preserved as an archive. <a href="/#form">Contact us</a></aside>','html.parser')
-    main.insert(0,notice)
     for link in soup.select('a[href="#contact"],a[href$="/#contact"]'):
         if link.get_text(strip=True) in ['Booking Now','Rent a SkiBike','Rent a Bike']: link.string='Contact Us'
     for text in soup.find_all(string=True):
         if text.parent.name not in ['script','style'] and 'Ready to book or have some questions?' in text:
-            text.replace_with('Summit is no longer offering rentals. If you have a question about a past visit or this archive, you can still contact us below.')
+            text.replace_with('Ready to plan your next adventure? Contact us below with your rental questions.')
     for style in soup.find_all('style'):
         style.string=re.sub(r'url\([\"\']?([^\)\"\']+)[\"\']?\)',lambda m:'url("'+asset(m[1])+'")',style.text)
     pages[slug]={'head':str(soup.head)[6:-7],'bodyClass':' '.join(body.get('class',[])),'season':season,'body':body.decode_contents()}

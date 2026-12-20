@@ -10,7 +10,7 @@ const req={headers:{'x-forwarded-for':'192.0.2.10'}};
 test('email templates escape visitor HTML and include text and functional reply destinations',()=>{
  const inquiry={...validateContact({...body,firstName:'<img src=x onerror=alert(1)>',message:'<script>alert(1)</script>'})};
  const owner=renderEmail('owner',inquiry),client=renderEmail('client',inquiry);
- assert.ok(!owner.html.includes('<script>'));assert.ok(owner.html.includes('&lt;script&gt;'));assert.ok(client.html.includes('no longer operating rentals'));assert.ok(owner.html.includes('mailto:alex@example.com'));assert.ok(client.text.includes('not a reservation'));
+ assert.ok(!owner.html.includes('<script>'));assert.ok(owner.html.includes('&lt;script&gt;'));assert.ok(!client.html.includes('no longer operating rentals'));assert.ok(owner.html.includes('mailto:alex@example.com'));assert.ok(client.text.includes('not a reservation'));
 });
 test('email replies use the mail client thread instead of a new-message button',()=>{
  const inquiry=validateContact({...body,email:'alex+archive@example.com'});
