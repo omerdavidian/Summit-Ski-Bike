@@ -12,13 +12,21 @@ test('email templates escape visitor HTML and include text and functional reply 
  const owner=renderEmail('owner',inquiry),client=renderEmail('client',inquiry);
  assert.ok(!owner.html.includes('<script>'));assert.ok(owner.html.includes('&lt;script&gt;'));assert.ok(client.html.includes('no longer operating rentals'));assert.ok(owner.html.includes('mailto:alex@example.com'));assert.ok(client.text.includes('not a reservation'));
 });
-test('reply buttons preserve a literal address separator for Gmail recipients',()=>{
+test('email replies use the mail client thread instead of a new-message button',()=>{
  const inquiry=validateContact({...body,email:'alex+archive@example.com'});
  const owner=renderEmail('owner',inquiry),client=renderEmail('client',inquiry);
- assert.ok(owner.html.includes('href="mailto:alex%2Barchive@example.com?subject=Re%3A%20Summit%20inquiry%20SSB-'));
- assert.ok(client.html.includes('href="mailto:summitskibike@gmail.com?subject='));
+ for(const email of [owner,client]){
+  assert.ok(email.html.includes('Reply in your email app'));
+  assert.ok(email.html.includes("Gmail's Reply arrow"));
+  assert.ok(email.html.includes('saved signature'));
+  assert.ok(!email.html.includes('?subject='));
+  assert.ok(email.text.includes("email app's Reply arrow"));
+  assert.ok(email.html.includes(inquiry.message));
+ }
+ assert.ok(owner.html.includes('mailto:alex%2Barchive@example.com'));
  assert.ok(!owner.html.includes('%40'));
 });
+
 for(const invalid of [{email:'someone@example.com\r\nBcc:other@example.com'},{message:'a'},{message:'a'.repeat(5001)},{firstName:''},{interests:'not-an-array'},{submissionId:'bad'}])test('invalid input rejected '+Object.keys(invalid)[0],()=>assert.throws(()=>validateContact({...body,...invalid}),{status:400}));
 test('untrusted origins rejected',()=>assert.throws(()=>requireOrigin({headers:{origin:'https://other.example'}}),{status:403}));
 for(const result of [{success:false},{success:true,action:'signup',hostname:'summitskibike.com'},{success:true,action:'contact',hostname:'evil.example'}])test('invalid CAPTCHA response rejected '+JSON.stringify(result),async()=>assert.rejects(verifyCaptcha('token','contact',env,async()=>({ok:true,json:async()=>result})),{status:403}));
