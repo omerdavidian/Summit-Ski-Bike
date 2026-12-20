@@ -45,7 +45,7 @@ body .slideshow-controls button:focus-visible{outline:2px solid #fff;outline-off
 
 body .slideshow-controls button:hover,body .slideshow-controls button:focus,body .slideshow-controls button:active{background:transparent!important;color:#fff}
 
-/* Keep each contact icon, label and value on the same centerline. */
+/* Keep each contact icon, label and value aligned with the surrounding contact copy. */
 #main-content :is(.elementor-element-52a39a07,.elementor-element-feea6b0,.elementor-element-77a2379b,.elementor-element-71aec27,.elementor-element-5f536ee5,.elementor-element-6030d3c0,.elementor-element-34cc1bd3,.elementor-element-60eeada2) {
   width: 100%;
   min-width: 0;
@@ -53,9 +53,9 @@ body .slideshow-controls button:hover,body .slideshow-controls button:focus,body
 #main-content :is(.elementor-element-52a39a07,.elementor-element-feea6b0,.elementor-element-77a2379b,.elementor-element-71aec27,.elementor-element-5f536ee5,.elementor-element-6030d3c0,.elementor-element-34cc1bd3,.elementor-element-60eeada2) .elementor-icon-box-wrapper {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
+  justify-items: start;
   gap: 12px;
-  text-align: center;
+  text-align: left;
 }
 #main-content :is(.elementor-element-52a39a07,.elementor-element-feea6b0,.elementor-element-77a2379b,.elementor-element-71aec27,.elementor-element-5f536ee5,.elementor-element-6030d3c0,.elementor-element-34cc1bd3,.elementor-element-60eeada2) :is(.elementor-icon-box-icon,.elementor-icon-box-description) {
   margin: 0;
@@ -63,6 +63,6 @@ body .slideshow-controls button:hover,body .slideshow-controls button:focus,body
 #main-content :is(.elementor-element-52a39a07,.elementor-element-feea6b0,.elementor-element-77a2379b,.elementor-element-71aec27,.elementor-element-5f536ee5,.elementor-element-6030d3c0,.elementor-element-34cc1bd3,.elementor-element-60eeada2) .elementor-icon-box-content {
   min-width: 0;
   max-width: 100%;
-  text-align: center;
+  text-align: left;
   overflow-wrap: anywhere;
 }
