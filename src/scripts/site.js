@@ -125,8 +125,10 @@ document.querySelectorAll('.jkit-gallery').forEach(gallery=>{
     items.forEach(item=>{const column=heights.indexOf(Math.min(...heights));item.style.width=`${width}px`;item.style.transform=`translate(${column*width}px,${heights[column]}px)`;heights[column]+=item.getBoundingClientRect().height;});
     grid.style.height=`${Math.max(...heights)}px`;
   };
-  grid.querySelectorAll('img').forEach(image=>{image.addEventListener('load',layout);image.addEventListener('error',layout);});
-  new ResizeObserver(layout).observe(grid);layout();
+  if(!grid.classList.contains('summit-collage')){
+    grid.querySelectorAll('img').forEach(image=>{image.addEventListener('load',layout);image.addEventListener('error',layout);});
+    new ResizeObserver(layout).observe(grid);layout();
+  }
   const links=[...grid.querySelectorAll('.gallery-link')];
   links.forEach((link,index)=>link.addEventListener('click',event=>{event.preventDefault();photos=links;dialog.querySelectorAll('[data-prev],[data-next]').forEach(button=>button.hidden=false);showPhoto(index);openViewer(link);}));
 });

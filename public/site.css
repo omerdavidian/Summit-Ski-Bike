@@ -66,3 +66,45 @@ body .slideshow-controls button:hover,body .slideshow-controls button:focus,body
   text-align: left;
   overflow-wrap: anywhere;
 }
+
+/* Equal column heights with varied photo crops. Full images open in the viewer. */
+.summit-gallery.summit-collage {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(12, minmax(0, 1fr));
+  aspect-ratio: 1.52;
+  gap: clamp(5px, 1vw, 16px);
+}
+.summit-gallery.summit-collage > .gallery-item-wrap {
+  position: relative !important;
+  width: auto !important;
+  min-height: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+  grid-row: span 3;
+}
+.summit-collage :is(.grid-item, .thumbnail-wrap, img) {
+  width: 100%;
+  height: 100% !important;
+}
+.summit-collage img { display: block; object-fit: cover; }
+@media (min-width: 768px) {
+  .summit-collage > :is(:nth-child(1), :nth-child(5), :nth-child(9), :nth-child(13)) { grid-column: 1; }
+  .summit-collage > :is(:nth-child(2), :nth-child(6), :nth-child(10)) { grid-column: 2; grid-row: span 4 !important; }
+  .summit-collage > :is(:nth-child(3), :nth-child(7), :nth-child(11), :nth-child(14)) { grid-column: 3; }
+  .summit-collage > :is(:nth-child(4), :nth-child(8), :nth-child(12)) { grid-column: 4; grid-row: span 4 !important; }
+  .summit-collage.summit-gallery > :is(:nth-child(5), :nth-child(3)) { grid-row: span 4; }
+  .summit-collage.summit-gallery > :is(:nth-child(13), :nth-child(14)) { grid-row: span 2; }
+}
+@media (max-width: 767px) {
+  .summit-gallery.summit-collage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(14, minmax(0, 1fr));
+    aspect-ratio: .42;
+  }
+  .summit-collage.summit-gallery > :nth-child(odd) { grid-column: 1; }
+  .summit-collage.summit-gallery > :nth-child(even) { grid-column: 2; }
+  .summit-collage.summit-gallery > .gallery-item-wrap { grid-row: span 2; }
+  .summit-collage.summit-gallery > :is(:nth-child(3), :nth-child(8)) { grid-row: span 3; }
+  .summit-collage.summit-gallery > :is(:nth-child(13), :nth-child(14)) { grid-row: span 1; }
+}
